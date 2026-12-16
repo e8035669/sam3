@@ -397,6 +397,7 @@ class PolygonMasks:
                 raise ValueError(
                     "Unsupported tensor dtype={} for indexing!".format(item.dtype)
                 )
+            # pyrefly: ignore [not-iterable]
             selected_polygons = [self.polygons[i] for i in item]
         # pyrefly: ignore [bad-argument-type]
         return PolygonMasks(selected_polygons)
@@ -510,6 +511,7 @@ class ROIMasks:
         return ROIMasks(self.tensor.to(device))
 
     @property
+    # pyrefly: ignore [not-a-type]
     def device(self) -> device:
         return self.tensor.device
 
@@ -562,7 +564,6 @@ class ROIMasks:
         else:
             paste_func = retry_if_cuda_oom(paste_masks_in_image)
         bitmasks = paste_func(
-            # pyrefly: ignore [missing-attribute]
             self.tensor,
             # pyrefly: ignore [missing-attribute]
             boxes.tensor,

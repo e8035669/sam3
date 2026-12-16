@@ -153,7 +153,6 @@ class SegmentationHead(nn.Module):
                 pixel_embed = pixel_embed.squeeze(0)
             else:
                 pixel_embed = pixel_embed[image_ids, ...]
-        # pyrefly: ignore [bad-return]
         return pixel_embed
 
     def forward(
@@ -307,6 +306,7 @@ class UniversalSegmentationHead(SegmentationHead):
 
         presence_logit = None
         if self.presence_head is not None:
+            # pyrefly: ignore [missing-attribute]
             pooled_enc = encoder_hidden_states.mean(0)
             presence_logit = (
                 self.presence_head(

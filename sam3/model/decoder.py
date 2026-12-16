@@ -199,7 +199,9 @@ class TransformerDecoderLayer(nn.Module):
 
         presence_token_out = None
         if presence_token is not None:
+            # pyrefly: ignore [unsupported-operation]
             presence_token_out = tgt[:1]
+            # pyrefly: ignore [unsupported-operation]
             tgt = tgt[1:]
 
         return tgt, presence_token_out
@@ -475,7 +477,7 @@ class TransformerDecoder(nn.Module):
                     and (
                         tgt.shape[0]
                         == self.instance_query_embed.num_embeddings  # pyrefly: ignore [missing-attribute]
-                    )  # pyrefly: ignore [missing-attribute]
+                    )
                 )
             )
 
@@ -555,6 +557,7 @@ class TransformerDecoder(nn.Module):
                     # pyre-fixme[16]: `Optional` has no attribute `__getitem__`.
                     (spatial_shapes[0, 0], spatial_shapes[0, 1]),
                 )
+                # pyrefly: ignore [missing-attribute]
                 memory_mask = memory_mask.flatten(0, 1)  # (bs*n_heads, nq, H*W)
             if self.training:
                 assert self.use_act_checkpoint, (
@@ -1386,7 +1389,7 @@ class TransformerEncoderDecoupledCrossAttention(nn.Module):
             if memory_image_pos is not None:
                 assert (
                     memory_pos.shape[1]  # pyrefly: ignore [missing-attribute]
-                    - memory_image_pos.shape[1]  # pyrefly: ignore [missing-attribute]
+                    - memory_image_pos.shape[1]
                 ) == num_obj_ptr_tokens, (
                     # pyrefly: ignore [missing-attribute]
                     f"{memory_pos.shape[1]} - {memory_image_pos.shape[1]} != {num_obj_ptr_tokens}"
